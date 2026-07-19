@@ -46,9 +46,11 @@
       const select = document.getElementById("equipment");
       select.innerHTML = "";
       equipmentList.forEach(item => {
+        const isEquipmentUnderMaintenance = item.status && item.status === "maintenance";
         const opt = document.createElement("option");
         opt.value = item.id;
-        opt.textContent = `${item.name} (PHP ${item.daily_rate}/day)`;
+        opt.textContent = `${item.name} (PHP ${item.daily_rate}/day) ${isEquipmentUnderMaintenance ? ' -- Under Maintenance' : ''}  `;
+        opt.disabled = isEquipmentUnderMaintenance
         select.appendChild(opt);
       });
     }
