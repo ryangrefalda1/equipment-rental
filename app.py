@@ -65,29 +65,31 @@ def parse_date(value):
 
 
 def rental_days(from_date, to_date):
-    """Number of days this rental covers (see business rules above).
-
-    TODO (Task 1): implement.
-    """
-    raise NotImplementedError
+    return int((to_date - from_date).days) + 1
 
 
 def dates_overlap(start_a, end_a, start_b, end_b):
-    """True if date range A conflicts with date range B (see the
-    same-day-turnover rule above).
-
-    TODO (Task 1): implement.
-    """
-    raise NotImplementedError
+    return start_a <= end_b and start_b < end_a
 
 
 def find_conflicting_booking(equipment_id, from_date, to_date, bookings):
-    """Return an existing, non-cancelled booking for this equipment that
-    conflicts with the given dates, or None.
-
-    TODO (Task 1): implement.
-    """
-    raise NotImplementedError
+    target_equipment_booking = None;
+    
+    for booking in bookings:
+        if(booking['equipment_id'] == equipment_id and booking['status'] != 'cancelled'):
+            target_equipment_booking = booking;
+            break;
+    
+    # Early Return no Booking Found
+    if target_equipment_booking is None:
+        return None
+   
+    conflict = dates_overlap(parse_date(target_equipment_booking['from_date']), parse_date(target_equipment_booking['to_date']), from_date, to_date)
+    
+    if(conflict):
+        return target_equipment_booking
+    else:
+        return None
 
 
 def calculate_total(daily_rate, days):
@@ -172,4 +174,4 @@ def create_booking():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5001)
