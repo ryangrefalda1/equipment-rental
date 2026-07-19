@@ -93,12 +93,13 @@ def find_conflicting_booking(equipment_id, from_date, to_date, bookings):
 
 
 def calculate_total(daily_rate, days):
-    """Total price for a rental of this many days (see the long-rental
-    discount rule above).
+   total = int(daily_rate) * days
+   
+   if(days >= 7):
+       discount_amount = int(total) * 0.10
+       total-=discount_amount
 
-    TODO (Task 2): implement.
-    """
-    raise NotImplementedError
+   return total   
 
 
 # ---------------------------------------------------------------------------
